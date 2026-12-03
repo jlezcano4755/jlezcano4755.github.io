@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.jorgelezcano.com/sitemap.xml
