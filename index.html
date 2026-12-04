@@ -92,6 +92,24 @@
       "author": {
         "@id": "https://www.jorgelezcano.com/#person"
       }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://www.jorgelezcano.com/#apanac-2012",
+      "name": "Simulador de un control híbrido de sistemas dinámicos no lineales mediante el uso de redes neuronales artificiales y algoritmos genéticos",
+      "url": "https://www.senacyt.gob.pa/wp-content/uploads/2018/10/Libro-XIV-CONGRESO-NACIONAL-DE-CIENCIA-Y-TECNOLOGIA.pdf#page=212",
+      "datePublished": "2012",
+      "genre": "Conference abstract",
+      "description": "Lezcano and López used a Lotka–Volterra model to simulate control of interacting cell populations, taking Erdheim–Chester disease as a case study. The simulation was a proof of concept, not a clinical validation.",
+      "author": [
+        {
+          "@id": "https://www.jorgelezcano.com/#person"
+        },
+        {
+          "@type": "Person",
+          "name": "V. López"
+        }
+      ]
     }
   ]
 }
@@ -152,6 +170,7 @@ h2 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.015em; }
 .topics h2 { font-size: 1.15rem; }
 .topics p { margin: .6rem 0 1.55rem; line-height: 1.55; }
 .work-type { grid-column: 2; color: var(--muted); font-size: .84rem; }
+.work-detail { grid-column: 2; color: var(--muted); font-size: .9rem; margin-top: .25rem; }
 #orcid-works li { row-gap: .1rem; }
 .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.2rem; }
 .footer { flex-wrap: wrap; }
@@ -215,7 +234,7 @@ h2 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.015em; }
 <li data-code="234365151" data-doi="10.5281/zenodo.24478198"><p class="meta"><time>2026</time></p><h3><a href="https://doi.org/10.5281/zenodo.24478198">Modelo dinámico para la detección e intervención temprana de la enfermedad renal crónica</a></h3><p class="work-type">Poster · IESTEC</p></li>
 <li data-code="233360206" data-doi="10.17605/osf.io/bp6dz"><p class="meta"><time>2026</time></p><h3><a href="https://doi.org/10.17605/osf.io/bp6dz">Precision Care in Healthcare: Definitions, Conceptual Foundations, Operational Characteristics, and Research Gaps — A Scoping Review</a></h3><p class="work-type">Registered protocol · OSF Registries</p></li>
 <li data-code="233352665" data-doi="10.1681/asn.20259tnw5rb5"><p class="meta"><time>2025</time></p><h3><a href="https://doi.org/10.1681/asn.20259tnw5rb5">Prevalence of CKD and Associated Factors in Adults in Panama (2022-2024) Using Artificial Intelligence (AI) for Data Analysis</a></h3><p class="work-type">Conference abstract · ASN Kidney Week</p></li>
-<li data-code="234365027" data-doi=""><p class="meta"><time>2012</time></p><h3><a href="https://www.senacyt.gob.pa/wp-content/uploads/2018/10/Libro-XIV-CONGRESO-NACIONAL-DE-CIENCIA-Y-TECNOLOGIA.pdf#page=212">Simulador de un control híbrido de sistemas dinámicos no lineales mediante el uso de redes neuronales artificiales y algoritmos genéticos</a></h3><p class="work-type">Conference abstract · APANAC, CO-43</p></li>
+<li id="apanac-2012" data-code="234365027" data-doi=""><p class="meta"><time>2012</time></p><h3><a href="https://www.senacyt.gob.pa/wp-content/uploads/2018/10/Libro-XIV-CONGRESO-NACIONAL-DE-CIENCIA-Y-TECNOLOGIA.pdf#page=212">Simulador de un control híbrido de sistemas dinámicos no lineales mediante el uso de redes neuronales artificiales y algoritmos genéticos</a></h3><p class="work-type">Conference abstract · APANAC, CO-43 · First author</p><p class="work-detail">Lezcano and López used a Lotka–Volterra model to simulate control of interacting cell populations, taking Erdheim–Chester disease as a case study. The simulation was a proof of concept, not a clinical validation.</p></li>
         </ul>
         <p class="works-status" id="works-status" hidden></p>
 
@@ -249,7 +268,8 @@ h2 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.015em; }
   const editions = new Map();
   for (const row of staticRows) {
     const edition = {label: row.querySelector('.work-type').textContent,
-      href: row.querySelector('a')?.href, featured: row.hasAttribute('data-featured')};
+      href: row.querySelector('a')?.href, featured: row.hasAttribute('data-featured'),
+      anchor: row.id, detail: row.querySelector('.work-detail')?.textContent};
     editions.set(row.dataset.code, edition);
     if (row.dataset.doi) editions.set('https://doi.org/' + row.dataset.doi, edition);
   }
@@ -293,7 +313,7 @@ h2 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.015em; }
       const type = String(work.type || 'work').replaceAll('-', ' ');
       return {title: work.title.title.value.trim(), year, dateKey: year + month + day,
         href: edition?.href || href, kind: edition?.label || type[0].toUpperCase() + type.slice(1),
-        featured: !!edition?.featured};
+        featured: !!edition?.featured, anchor: edition?.anchor, detail: edition?.detail};
     }).sort((a,b) => Number(b.featured) - Number(a.featured) || b.dateKey.localeCompare(a.dateKey) || a.title.localeCompare(b.title, 'en'));
   }
 
@@ -302,6 +322,7 @@ h2 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.015em; }
     const rows = document.createDocumentFragment();
     for (const work of works) {
       const row = document.createElement('li');
+      if (work.anchor) row.id = work.anchor;
       if (work.year) {
         const meta = document.createElement('p');
         meta.className = 'meta';
@@ -323,6 +344,12 @@ h2 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.015em; }
       kind.className = 'work-type';
       kind.textContent = work.kind;
       row.append(title, kind);
+      if (work.detail) {
+        const detail = document.createElement('p');
+        detail.className = 'work-detail';
+        detail.textContent = work.detail;
+        row.append(detail);
+      }
       rows.append(row);
     }
     list.replaceChildren(rows);
