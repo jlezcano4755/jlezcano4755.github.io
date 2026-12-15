@@ -1,5 +1,7 @@
 {
   "version": 1,
   "id": "19e145ae9576a25d79552be56a50c367",
-  "status": "pending"
+  "status": "active",
+  "issued_on": "2026-12-15",
+  "sha256": "1668d71509baf342e87f553f83e18bb09bf701d59342e70954f98b8919350f51"
 }
