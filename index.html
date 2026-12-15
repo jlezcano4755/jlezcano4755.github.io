@@ -7,7 +7,7 @@
 <meta name="description" content="Jorge Abdiel Lezcano studies disease dynamics through irregularly timed clinical measurements, with current work on kidney function and serial imaging in breast and lung oncology.">
 <meta name="author" content="Jorge Abdiel Lezcano">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/svg+xml" href="assets/jals-favicon.svg">
 <link rel="canonical" href="https://www.jorgelezcano.com/">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="en_US">
@@ -30,7 +30,7 @@
     "@type": "Person",
     "@id": "https://www.jorgelezcano.com/#person",
     "name": "Jorge Lezcano",
-    "alternateName": "Jorge Abdiel Lezcano",
+    "alternateName": ["Jorge Abdiel Lezcano", "Jorge Abdiel Lezcano Serrano"],
     "description": "Jorge Abdiel Lezcano studies disease dynamics through irregularly timed clinical measurements, with current work on kidney function and serial imaging in breast and lung oncology.",
     "givenName": "Jorge Abdiel",
     "familyName": "Lezcano",
@@ -198,6 +198,9 @@ h2 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.015em; }
   h1 { font-size: 32pt; }
   li { break-inside: avoid; }
 }
+.author-mark { display: flex; align-items: center; gap: .75rem; }
+.author-mark img { width: 2.6rem; height: auto; flex: 0 0 auto; display: block; }
+@media (max-width: 400px) { .author-mark { gap: .55rem; } .author-mark img { width: 2.25rem; } }
 </style>
 </head>
 <body id="top">
@@ -206,8 +209,8 @@ h2 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.015em; }
 <main id="main">
   <section class="hero" aria-labelledby="name">
     <div>
-      <h1 id="name">Jorge Lezcano</h1>
-      <p class="location">Jorge Abdiel Lezcano · Panama City, Panama</p>
+      <div class="author-mark"><img src="assets/jals.svg" alt="" width="44" height="46"><h1 id="name">Jorge Lezcano</h1></div>
+      <p class="location">Jorge Abdiel Lezcano Serrano · Panama City, Panama</p>
       <p class="intro">I study how diseases evolve over time and what can be inferred from clinical measurements collected at irregular intervals. My current work focuses on kidney function trajectories, and I also explore how serial imaging can help characterize changes in breast and lung oncology.</p>
       <nav class="profiles" aria-label="External profiles">
         <a rel="me" href="https://orcid.org/0000-0002-3663-3964">ORCID</a>
@@ -252,7 +255,7 @@ h2 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.015em; }
     </section>
   </div>
 </main>
-<footer class="footer"><span>© 2026 Jorge Abdiel Lezcano</span><div class="footer-links"><label id="motion-control" hidden><input type="checkbox" id="reduce-motion"> Reduce motion</label><a href="#top">Back to top ↑</a></div></footer>
+<footer class="footer"><span>© 2026 Jorge Abdiel Lezcano</span><div class="footer-links"><label id="motion-control" hidden><input type="checkbox" id="reduce-motion"> Reduce motion</label><a href="verify/">Document verification</a><a href="#top">Back to top ↑</a></div></footer>
 </div>
 <script>
 (() => {
