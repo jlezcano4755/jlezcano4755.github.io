@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,nosnippet,noarchive,noimageindex">
+<meta name="googlebot" content="noindex,nofollow,nosnippet,noimageindex">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="icon" href="data:,">
+<title>Acceso por enlace</title>
+<style>
+:root{color-scheme:dark;--cream:#faf5e8;--gold:#e3bf85;--sea:#152a2b}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:var(--sea);color:var(--cream);font-family:system-ui,-apple-system,sans-serif}
+main{height:100%;display:grid;place-items:center;padding:26px;text-align:center;background:radial-gradient(ellipse at 50% 40%,#21413c,transparent 68%)}
+article{max-width:420px}
+svg{width:68px;color:var(--gold)}
+h1{margin:22px 0 14px;font:normal clamp(32px,5vw,44px)/1.09 Georgia,serif;letter-spacing:-.03em}
+p{margin:0 auto;line-height:1.5;color:#dae5db;font-size:16px}
+progress{margin-top:22px;width:190px;accent-color:var(--gold)}
+.busy svg{animation:spin 8s infinite linear}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.busy svg{animation:none}}
+iframe{display:block;border:none;position:fixed;inset:0;width:100%;height:100%;background:#fffaf2}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<main><article aria-live="polite">
+<svg aria-hidden="true" viewBox="0 0 80 80" stroke="currentColor" fill="none"><circle cx="40" cy="40" r="31" stroke-dasharray="2 5"/><circle cx="40" cy="40" r="26"/><path d="M40 1L44 36L79 40L44 44L40 79L36 44L1 40L36 36Z"/><path d="M40 1V40H79L44 36ZM40 79V40H1L36 44Z" fill="currentColor"/><path d="M22 22L33 33M47 47L58 58M58 22L47 33M33 47L22 58"/></svg>
+<h1>Acceso por enlace</h1><p>Para abrir este contenido, utiliza el enlace completo que recibiste.</p>
+<progress hidden aria-label="Cargando"></progress>
+<noscript>Activa JavaScript para abrir el enlace.</noscript>
+</article></main>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const box=$('main'), label=$('h1'), line=$('p'), bar=$('progress');
+const statusText=(title,message,loading=false)=>{
+ label.textContent=title;line.textContent=message;box.classList.toggle('busy',loading);bar.hidden=!loading
+};
+const unavailable=()=>statusText('Enlace incompleto','Vuelve a abrir el enlace original. Incluye todos los caracteres que siguen al signo #.');
+window.addEventListener('hashchange',()=>location.reload());
+async function start(){
+ const id=location.hash.slice(1);
+ if(!id)return;
+ if(!/^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/.test(id))return unavailable();
+ if(!window.isSecureContext||!globalThis.crypto?.subtle||typeof DecompressionStream==='undefined'){
+  statusText('Actualiza el navegador','Abre este enlace en una versión reciente de Safari, Chrome, Firefox o Edge.');return
+ }
+ statusText('Abriendo el contenido','Descargando el archivo cifrado…',true);
+ const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(id.replace(/-/g,'+').replace(/_/g,'/')+'='),v=>v.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+ const response=await fetch('./archivo-694ca54353c96870.bin',{credentials:'omit',referrerPolicy:'no-referrer',mode:'same-origin',redirect:'error'});
+ if(!response.ok)throw new Error('download');
+ const stream=response.body.getReader(), data=new Uint8Array(18855894);
+ let size=0;bar.max=data.length;
+ while(true){
+  const {value,done}=await stream.read();if(done)break;
+  data.set(value,size);size+=value.length;bar.value=size;
+  line.textContent='Descargando el archivo cifrado · '+Math.floor(100*size/data.length)+' %';
+ }
+ if(size!==data.length)throw new Error('incomplete');
+ statusText('Abriendo el contenido','Descifrando en este dispositivo…',true);
+ let plain;
+ try{plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.subarray(0,12)},key,data.subarray(12))}
+ catch(e){return unavailable()}
+ const html=await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ const view=document.createElement('iframe');
+ view.title='Atlas de ascendencia';view.referrerPolicy='no-referrer';
+ view.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');
+ view.setAttribute('allow','fullscreen *');view.allowFullscreen=true;
+ view.addEventListener('load',()=>{box.hidden=true;document.title='Atlas de ascendencia'},{once:true});
+ view.srcdoc=html;document.body.append(view)
+}
+start().catch(()=>statusText('No se pudo abrir','Comprueba la conexión y vuelve a cargar la página.'));
+</script>
+</body></html>
